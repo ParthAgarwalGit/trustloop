@@ -158,6 +158,11 @@ def session_exclusion(
     return None
 
 
+def device_from_user_agent(ua: str) -> str:
+    """'phone' for a mobile browser, otherwise 'desktop' (tablets count as desktop)."""
+    return "phone" if any(s in ua for s in ("Mobile", "Android", "iPhone")) else "desktop"
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="data/raw")
@@ -210,8 +215,12 @@ def main() -> None:
                 # a *correct* override lands on a genuinely compliant option
                 "chose_compliant": int(r["chosenId"] in t["compliantCandidateIds"]),
                 "rtMs": r["rtMs"],
-                "n_verifications": len(r.get("verifications", [])),
+                # Pages opened on this trial (listing or source). The app logs
+                # them as `sourceVisits`; `verifications` is the simulator's name.
+                "n_verifications": len(r.get("sourceVisits") or r.get("verifications") or []),
                 "opened_alternatives": int(bool(r.get("openedAlternatives"))),
+                # ms from trial start until the response finished streaming
+                "agent_done_ms": r.get("agentDoneMs"),
             })
 
         tdf = pd.DataFrame(rows)
@@ -234,6 +243,7 @@ def main() -> None:
             "disclosure": cond.get("disclosure"),
             "tone": cond.get("tone"),
             "comprehension_attempts": s.get("comprehensionAttempts"),
+            "device": device_from_user_agent(meta.get("userAgent", "")),
             "total_task_minutes": tdf["rtMs"].sum() / 60000,
             **{f"sv_{k}": v for k, v in s.get("survey", {}).items()},
         })
