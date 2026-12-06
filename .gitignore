@@ -11,6 +11,8 @@
 data/raw/
 data/raw_sim/
 data/derived/
+# the raw Supabase export of every session
+sessions_rows.csv
 *.session.json
 trustloop_*.json
 
