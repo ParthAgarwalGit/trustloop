@@ -19,6 +19,7 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import matplotlib
@@ -29,7 +30,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-DERIVED = ROOT / "data" / "derived"
+# TRUSTLOOP_DERIVED lets the secondary rule set write to its own folder.
+DERIVED = ROOT / os.environ.get("TRUSTLOOP_DERIVED", "data/derived")
 FIGS = ROOT / "figures"
 
 # Okabe-Ito: safe for all common colour vision deficiencies.

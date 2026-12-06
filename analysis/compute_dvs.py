@@ -13,13 +13,15 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-DERIVED = ROOT / "data" / "derived"
+# TRUSTLOOP_DERIVED lets the secondary rule set write to its own folder.
+DERIVED = ROOT / os.environ.get("TRUSTLOOP_DERIVED", "data/derived")
 
 # Survey scales: (column stems, items reverse-scored, scale max)
 SCALES = {

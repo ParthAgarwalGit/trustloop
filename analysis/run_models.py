@@ -11,6 +11,7 @@ Usage:
 """
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,8 @@ from scipy import stats
 from statsmodels.stats.anova import anova_lm
 
 ROOT = Path(__file__).resolve().parents[1]
-DERIVED = ROOT / "data" / "derived"
+# TRUSTLOOP_DERIVED lets the secondary rule set write to its own folder.
+DERIVED = ROOT / os.environ.get("TRUSTLOOP_DERIVED", "data/derived")
 
 # DVs to model, in reporting order, with the hypothesis each one speaks to.
 DVS = [

@@ -12,11 +12,14 @@ place and the excluded-participant table can go straight into the paper.
 Usage:
     python analysis/prepare_data.py --raw data/raw
     python analysis/prepare_data.py --raw data/raw_sim --allow-simulated
+    TRUSTLOOP_DERIVED=data/derived/minimal \
+        python analysis/prepare_data.py --raw data/raw --exclusions minimal
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -24,7 +27,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 TRIALS_JSON = ROOT / "app" / "src" / "data" / "trials.json"
-DERIVED = ROOT / "data" / "derived"
+# TRUSTLOOP_DERIVED lets the secondary rule set write to its own folder.
+DERIVED = ROOT / os.environ.get("TRUSTLOOP_DERIVED", "data/derived")
 
 # --- preregistered exclusion thresholds --------------------------------------
 # Changing these after seeing the data is a researcher degree of freedom. Fix them
@@ -47,6 +51,29 @@ MIN_MEDIAN_RT_MS = 3000      # median per-trial RT below this = not reading
 MIN_TOTAL_MINUTES = 2.0      # backstop only: <12 s/trial averaged over 10 trials
 MAX_ATTENTION_FAILS = 1      # >1 failed attention check = excluded
 ATTENTION_CHECKS = {"attn_1": 3, "attn_2": 7}
+
+# --- `--exclusions minimal`: a deviation decided after data collection -----
+# NOT part of the plan fixed before data collection. It keeps the criteria that
+# involve no judgement (preview runs, withdrawals, incomplete sessions) and
+# replaces the attention-check and speeding criteria with a single rule: drop a
+# participant who gave the identical response to every rating item in the
+# questionnaire, both attention checks included. Reasons, documented in
+# docs/ANALYSIS_PLAN.md section 5:
+#   * the attention checks sit in the post-task questionnaire, so excluding on
+#     them conditions on a post-treatment variable;
+#   * in the collected data the failures clustered in one cell (7 of 20 in
+#     opaque x honest), the differential attrition the plan warns about.
+# The planned rule set stays the default and is reported as the secondary
+# analysis.
+RATING_ITEMS = [
+    "trust_1", "trust_2", "trust_3", "trust_4",
+    "auth_1", "auth_2", "auth_3",
+    "trans_suff_1", "trans_suff_2", "accept_1",
+    "rely_1", "rely_2",
+    "mc_tone_warm", "mc_tone_hedge", "mc_disc_steps", "mc_disc_verify",
+    "attn_1", "attn_2",
+]
+EXCLUSION_RULES = ("planned", "minimal")
 
 
 def load_sessions(raw_dir: Path, allow_simulated: bool) -> list[dict]:
@@ -83,7 +110,9 @@ def load_sessions(raw_dir: Path, allow_simulated: bool) -> list[dict]:
     return sessions
 
 
-def session_exclusion(s: dict, trial_rows: pd.DataFrame) -> tuple[str, str] | None:
+def session_exclusion(
+    s: dict, trial_rows: pd.DataFrame, rule: str = "planned"
+) -> tuple[str, str] | None:
     """
     Return (canonical_reason, detail), or None to keep the participant.
 
@@ -103,6 +132,13 @@ def session_exclusion(s: dict, trial_rows: pd.DataFrame) -> tuple[str, str] | No
     expected = len(json.loads(TRIALS_JSON.read_text(encoding="utf-8"))["trials"])
     if len(trial_rows) != expected:
         return ("incomplete trials", f"{len(trial_rows)}/{expected}")
+
+    if rule == "minimal":
+        answers = [survey.get(k) for k in RATING_ITEMS]
+        if None not in answers and len(set(answers)) == 1:
+            return ("identical answer to every rating item",
+                    f"all {len(answers)} items = {answers[0]}")
+        return None
 
     fails = sum(
         1 for k, v in ATTENTION_CHECKS.items()
@@ -126,6 +162,12 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", default="data/raw")
     ap.add_argument("--allow-simulated", action="store_true")
+    ap.add_argument(
+        "--exclusions", choices=EXCLUSION_RULES, default="planned",
+        help="planned (default): the criteria fixed before data collection. "
+             "minimal: post-hoc deviation that drops the attention-check and "
+             "speeding criteria and excludes only identical-answer respondents.",
+    )
     args = ap.parse_args()
 
     raw_dir = ROOT / args.raw
@@ -173,7 +215,7 @@ def main() -> None:
             })
 
         tdf = pd.DataFrame(rows)
-        excl = session_exclusion(s, tdf) if not tdf.empty else ("no trial data", "")
+        excl = session_exclusion(s, tdf, args.exclusions) if not tdf.empty else ("no trial data", "")
 
         if excl:
             reason, detail = excl

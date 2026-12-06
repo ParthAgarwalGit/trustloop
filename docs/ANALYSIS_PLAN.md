@@ -94,6 +94,30 @@ Fixed before collection. Applied in exactly one place so they are auditable.
 Exclusions are reported as a participant-flow table
 (`data/derived/exclusions.csv`) with counts by reason and by cell.
 
+> **Deviation, recorded 2026-12-07, after data collection (19 Nov – 5 Dec 2026).**
+> The paper's primary analysis uses a different rule set, selected with
+> `--exclusions minimal`. It keeps criteria 1–3 and replaces criteria 4–6 with a
+> single rule: exclude a participant who gave the identical response to all 18 rating
+> items in the post-task questionnaire (the 11 attitude items, the 4 manipulation-check
+> items, `accept_1`, and both attention checks).
+>
+> Why: the attention checks sit in the post-task questionnaire, so excluding on them
+> conditions on a post-treatment variable, and in this sample the failures clustered in
+> one cell (7 of 20 completers in opaque × honest, 1 in each other cell), which is the
+> differential attrition the note on criterion 6 warns about. The rule was chosen after
+> the data were seen, so the paper labels it as such.
+>
+> The planned rules above remain the default in `prepare_data.py` and are reported in
+> the paper as the secondary analysis (N = 48 against N = 58 under the minimal rule).
+> To reproduce the primary sample:
+>
+> ```
+> TRUSTLOOP_DERIVED=data/derived/minimal python analysis/prepare_data.py --raw data/raw --exclusions minimal
+> ```
+>
+> and run `compute_dvs.py`, `run_models.py` and `make_figures.py` with the same
+> `TRUSTLOOP_DERIVED`.
+
 ---
 
 ## 6. Measures

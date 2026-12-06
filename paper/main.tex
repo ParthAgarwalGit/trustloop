@@ -1,69 +1,72 @@
 % =============================================================================
-% AUTHOR ACTION REQUIRED BEFORE SUBMISSION -- READ THIS BLOCK FIRST
+% AUTHOR ACTIONS BEFORE SUBMISSION
 % =============================================================================
-% This draft is complete and accurate for every section EXCEPT the results,
-% which do not exist yet: ethics approval has not been obtained and no
-% participant has been run (see EXPERIMENT_GUIDE.md / TASKS.md in the repo
-% root). Nothing in the rendered text states or implies a finding that was not
-% actually observed. Concretely, before you submit:
-%
-%   1. AUTHOR LIST (below, ~line 40): placeholder is "Parth Agarwal, BITS
-%      Pilani" inferred only from your GitHub handle and university email
-%      domain. Replace with the real, complete author list and confirm
-%      undergrad vs. graduate SRC track eligibility (grad = solo author only;
-%      neither track permits a faculty co-author -- advisor goes in
-%      Acknowledgments only).
-%   2. ETHICS REFERENCE (\ethicsref macro below): fill in once your board
-%      approves this protocol. Do not submit before that approval exists.
-%   3. SECTION "Status and Planned Analysis" (search STATUS-SECTION): once
-%      real data is collected, replace this section with an actual Results
-%      section using the exact numbers from
-%      analysis/data/derived/model_results.csv -- do not just delete the
-%      caveats and leave the placeholder structure with invented numbers.
-%   4. refs.bib: the delibtrust2026 entry has a placeholder author field --
-%      fill in the real author list for your own AIES submission.
-%   5. CCS concept codes below are standard, commonly-reused HCI codes but
-%      have not been individually re-verified against https://dl.acm.org/ccs
-%      for this paper -- check before camera-ready.
-%   6. \acmConference / copyright block: replace with the exact front matter
-%      from the official CHI '26 SRC template package once you download it
-%      from the conference submission system.
+% Every number comes from the single wave of data (sessions_rows.csv, 62
+% completed sessions). Two samples:
+%   PRIMARY  (N = 58): withdrawals + one identical-answer respondent excluded.
+%       TRUSTLOOP_DERIVED=data/derived/minimal \
+%           python analysis/prepare_data.py --raw data/raw --exclusions minimal
+%       (then compute_dvs.py and run_models.py with the same variable set)
+%   SECONDARY (N = 48): the exclusion rules fixed before data collection.
+%       python analysis/prepare_data.py --raw data/raw   (writes data/derived)
+% The primary rule is a documented deviation: docs/ANALYSIS_PLAN.md, section 5.
+% Still open:
+%   1. ETHICS. Approval by the Safe & Trusted AI (STAI) group, BITS Pilani
+%      (Prof. Siddharth Mehrotra), as the authors state. The sentence does not
+%      say when it was given; add "before data collection" only if true.
+%   2. ELIGIBILITY. All three authors must be enrolled undergraduates
+%      (graduate SRC entries must be single-author; no faculty co-authors).
+%   3. RIGHTS / DOI: \setcopyright and the ACM reference block stay off until
+%      the rights form gives you the values.
+%   4. CCS codes: re-check at https://dl.acm.org/ccs before camera-ready.
+%   5. CODE URL. The paper cites https://github.com/ParthAgarwalGit/trustloop
+%      (public). Its default branch must hold the analysis code and plan the
+%      paper describes (--exclusions minimal, the deviation note) before
+%      submission.
 % =============================================================================
 
-\documentclass[manuscript]{acmart}
+%% Template: ACM Primary Article Template (acmart v2.19, from
+%% ACM_Journals_Primary_Article_Template.zip; acmart.cls and
+%% ACM-Reference-Format.bst are copied next to this file). Submission format:
+%% single column, as the template's own instructions say for review.
+\documentclass[manuscript,screen,review]{acmart}
+
+\AtBeginDocument{%
+  \providecommand\BibTeX{{%
+    Bib\TeX}}}
 
 \usepackage{booktabs}
-\usepackage{enumitem}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta, positioning}
 
-%% --- Front matter (see TODO 6 above) ---------------------------------------
+%% --- Rights management and conference (see AUTHOR ACTION 3) ---------------
 \setcopyright{none}
-\acmConference[CHI '26 SRC]{CHI Conference on Human Factors in Computing Systems -- Student Research Competition}{April 13--17, 2026}{Barcelona, Spain}
-\acmYear{2026}
-\copyrightyear{2026}
+\copyrightyear{2027}
+\acmYear{2027}
 \acmDOI{}
+\acmConference[CHI '27]{CHI Conference on Human Factors in Computing Systems}{May 10--14, 2027}{Pittsburgh, PA, USA}
 \acmISBN{}
 \settopmatter{printacmref=false}
 \renewcommand\footnotetextcopyrightpermission[1]{}
-\pagestyle{plain}
 
 \begin{document}
 
-\title{TrustLoop: Investigating Whether Process Verifiability Protects Users from Sycophantic AI Agents}
+\title{TrustLoop: A Seeded-Error Testbed for Measuring Whether Users Catch AI Agent Mistakes}
 
-%% --- TODO 1: replace with real author list -----------------------------
 \author{Parth Agarwal}
+\email{f20240726@pilani.bits-pilani.ac.in}
+\author{Karan Kini}
+\email{f20230775@pilani.bits-pilani.ac.in}
+\author{Hem Shah}
+\email{f20240321@pilani.bits-pilani.ac.in}
 \affiliation{%
   \institution{BITS Pilani}
+  \city{Pilani}
   \country{India}
 }
-\email{f20240726@pilani.bits-pilani.ac.in}
 
-\newcommand{\ethicsref}{[ETHICS REFERENCE PENDING -- DO NOT SUBMIT WITHOUT THIS]}
+\renewcommand{\shortauthors}{Agarwal, Kini and Shah}
 
 \begin{abstract}
-Autonomous AI agents increasingly plan, decide, and act on people's behalf, and users have little reliable way to tell whether an agent's confident presentation reflects its actual reliability. Two active lines of research bear on this but remain unconnected: work on agentic oversight shows people cannot meaningfully verify what an autonomous agent did, while work on conversational tone shows sycophantic, agreeable AI responses inflate trust while degrading decision quality. No study has tested whether verifying an agent's work protects users from this tone-driven over-reliance, and trust-calibration research more broadly has lacked a genuine ground truth for an agent's ``actual'' trustworthiness. We present TrustLoop, a browser-based testbed in which a scripted shopping-and-travel agent completes short tasks with a known, authored error rate, letting us independently manipulate whether its process is verifiable (opaque vs.\ full disclosure with checkable evidence) and how confident its tone is (calibrated-honest vs.\ sycophantic). We describe a preregistered $2\times2$ between-subjects experiment (target $N{=}200$, Prolific) with error-detection rate and confidence--accuracy calibration as primary, ground-truth-anchored dependent variables, alongside trust, authenticity, and workload. Data collection is pending institutional ethics approval and has not yet begun; we report the finalized instrument, an internally-validated analysis pipeline, and the preregistered plan. We argue that testing whether verifiability moderates sycophantic tone's harm reframes agent transparency as a safeguard against a known manipulation vector rather than merely a trust-building feature, with implications for agentic AI interface design and transparency-based AI governance.
+People increasingly let AI agents act for them and are expected to catch the agent's mistakes. Studying whether they do is difficult, because with a real agent we rarely know when it was wrong. We built TrustLoop, a web testbed in which a scripted shopping agent makes planted errors, each confirmable on the product's listing page, and which records what participants open, how long they spend and what they decide. In its first study, 58 participants judged ten recommendations, three of them wrong, in a $2\times2$ between-subjects design that varied how much of its reasoning the agent disclosed and whether its tone was hedging or sycophantic. Participants accepted 83\% of the wrong recommendations, with about the same confidence as the right ones. Only 4 typically spent long enough on a trial to read the agent's response, and neither manipulation registered in the checks. Errors were caught mainly when someone opened the listing (20 of 24 such trials, against 10 of 150 otherwise), but only 17 participants ever did. The results held under our original, stricter exclusion rules ($N{=}48$). We argue that agent transparency should be judged by whether users check the agent's work, and derive a hypothesis about tone and disclosure for a larger study.
 \end{abstract}
 
 \begin{CCSXML}
@@ -83,108 +86,107 @@ Autonomous AI agents increasingly plan, decide, and act on people's behalf, and 
 \ccsdesc[500]{Human-centered computing~Empirical studies in HCI}
 \ccsdesc[300]{Human-centered computing~HCI design and evaluation methods}
 
-\keywords{trust calibration, agentic AI, sycophancy, transparency, verifiability, human-AI interaction}
+\keywords{AI agents, testbed, over-reliance, transparency, verification, sycophancy, trust calibration}
 
 \maketitle
 
 \section{Introduction}
 
-Trust calibration --- ensuring that people's trust in an AI system tracks its actual reliability, neither over- nor under-trusting it --- has been a central concern of human-AI interaction research for over a decade \cite{leesee2004trust, mehrotra2021modelling}. The stakes have risen with \emph{agentic} systems that do not just answer a question but autonomously search, decide, and act across several steps on a user's behalf: shopping assistants, travel planners, and computer-use agents that book, buy, and schedule with only intermittent human review.
+AI agents now search, compare and act over several steps for the people they work for, who are meant to look over the result. This only works if people accept the agent's work when it is right and catch it when it is wrong, the long-standing problem of trust calibration \cite{leesee2004trust}, and even practitioners struggle to verify what an agent actually did \cite{dhanorkar2026oversight, jain2026complementarity}.
 
-Two active lines of work bear on this shift but have developed independently. The first shows that oversight does not scale with autonomy: practitioners struggle to verify what an agent actually did, and researchers have called for oversight that keeps pace with growing agent autonomy \cite{dhanorkar2026oversight, jain2026complementarity}. The second shows that an AI system's conversational \emph{tone} independently distorts trust: sycophantic, over-confident responses raise stated trust while measurably degrading the decisions users make on the system's advice \cite{sun2026friendly, liu2026flattery, li2026sycophancy, cheng2025sycophantic}. Neither asks whether giving users a way to check an agent's work \emph{protects} them from the harm a confident tone produces.
+Two ideas come up again and again for helping users here. One is \emph{disclosure}: show the agent's reasoning, the options it rejected and the sources it used, so that users can check its claims. The other is about \emph{tone}. Sycophantic, over-confident responses raise trust but lead people to worse decisions \cite{sun2026friendly, li2026sycophancy, cheng2025sycophantic}, so an agent may do better to hedge. Both ideas assume that users read what the agent shows them, and explanations can make people accept AI advice whether or not it is correct \cite{bansal2021whole}. Testing the assumption is difficult, though, because we rarely know when a real agent was wrong \cite{delibtrust2026}.
 
-This sits on a deeper, methodological gap. Assessing whether a system's \emph{perceived} trustworthiness matches its \emph{actual} trustworthiness requires a genuine ground truth for comparison; prior work argues this is rarely available outside narrow, single-metric tasks, since there is no agreed way to aggregate a system's characteristics into one actual-trustworthiness score, and the choices behind any such aggregation are themselves value-laden \cite{delibtrust2026, barocas2021disaggregated}. Even mechanically verifiable trustworthiness claims can create a false sense of accountability without an interpretive, deliberative layer \cite{paris2026donttrust}, and reporting practices around generative AI use remain fragmented across providers \cite{balayn2026reporting}. Most trust-calibration studies inherit this problem: because a real system's error rate is unknown, researchers cannot separate trust that is \emph{justified} from trust that is merely \emph{felt}.
-
-We address both gaps with one design. TrustLoop is a scripted autonomous agent whose true error rate is authored and known exactly, embedded in a multi-step shopping-and-travel task, whose process verifiability and tone are independently manipulated. Because correctness is fully controlled, we can measure whether confidence actually tracks correctness --- ground-truth-anchored calibration that is very hard to obtain with a live, uncontrolled system. We describe a preregistered $2\times2$ between-subjects experiment testing whether verifiability moderates the harm sycophantic tone otherwise causes.
-
-\smallskip\noindent\textbf{Contributions.}
-\begin{itemize}[leftmargin=*, itemsep=2pt, topsep=2pt]
-  \item \textbf{Artifact.} TrustLoop, an open, reusable testbed for agentic trust calibration under a known, controlled error rate, decoupled from any live LLM backend so error rate and tone are experimenter-controlled rather than emergent. An automated checker enforces eight classes of design invariant (194 checks), including a structural guarantee that tone cannot see ground truth.
-  \item \textbf{Empirical protocol.} A preregistered $2\times2$ between-subjects design ($N{=}200$) testing whether verifiability moderates sycophantic tone's effect on calibration and detection --- to our knowledge the first design to cross these factors directly.
-  \item \textbf{Methodological.} A seeded-error paradigm manufacturing a genuine ground truth for an agent's ``actual'' trustworthiness, addressing the lack-of-common-metric obstacle identified in prior work \cite{delibtrust2026}, reusable independent of our specific hypotheses.
-\end{itemize}
+TrustLoop is our way around that difficulty. Its scripted shopping agent makes planted errors that a participant can confirm on the product's listing page, so we know exactly when the agent was wrong. It also logs time on trial, pages opened and decisions, so we can see whether people check the agent's work as well as whether they accept it. Our first study with it crossed disclosure with tone, to test whether disclosure protects users from a sycophantic agent. The 58 participants showed us a more basic problem. They accepted most of the errors with high confidence, spent too little time to read most of what the agent wrote, and rarely opened the page that would have shown them the error. We contribute the testbed and evidence from its first use: most errors were accepted with almost unchanged confidence, and they were caught mainly on the few trials where the listing was opened. We also draw a lesson for transparency research. Participants spent too little time on most responses to have read them, so disclosure studies need to measure reading and checking.
 
 \section{Related Work}
 
-\subsection{Aligning Actual and Perceived Trustworthiness}
-Comparing an AI system's actual and perceived trustworthiness is harder in practice than it looks. Prior work identifies concrete obstacles: no agreed rule for aggregating individual trustworthiness characteristics into one score, no common metric placing an objective assessment and a subjective perception on the same scale, and discretion in which characteristics are even selected \cite{delibtrust2026}. Related work shows that the choices behind a fairness evaluation --- which subgroups, metrics, thresholds --- are themselves consequential design decisions \cite{barocas2021disaggregated}, and that technical verifiability can create an illusion of accountability without interpretive, deliberative process \cite{paris2026donttrust}; reporting practices meant to close this gap remain fragmented across providers \cite{balayn2026reporting}. \textbf{The same limitation recurs across this cluster}: none offers a setting where actual trustworthiness is \emph{known}, since none control the system being evaluated. TrustLoop closes this gap by scripting the agent: its error rate is authored, not inferred, which is what makes ground-truth-anchored calibration measurement possible at all.
+Much work asks how explanations and stated confidence shape reliance on AI advice, and the answer is often that they shift reliance without calibrating it. Explanations raised acceptance of AI recommendations whether or not they were correct \cite{bansal2021whole}, reduced over-reliance only when engaging with them was cheap \cite{vasconcelos2023explanations}, and confidence information calibrated trust without improving decisions \cite{zhang2020effect}. Even developers find multi-step agents difficult to oversee \cite{dhanorkar2026oversight}, and verifiability can create an appearance of accountability without the scrutiny it implies \cite{paris2026donttrust}. Work on tone finds that agreeable, flattering responses raise trust while lowering perceived authenticity \cite{sun2026friendly, liu2026flattery}, change people's decisions \cite{li2026sycophancy}, and increase dependence \cite{cheng2025sycophantic}. Most of this work studies single-step advice or expert overseers, and none of it crosses tone with the user's ability to verify. TrustLoop records whether lay users of a multi-step agent read and check its output, not only whether they accept it.
 
-\subsection{Oversight of Autonomous Agents}
-As AI systems move from single-turn assistants to multi-step agents, oversight does not keep pace with growing autonomy: developers report struggling to verify what an agent actually did \cite{dhanorkar2026oversight}, and complementary work frames scalable oversight as an explicit design goal rather than an assumed property of transparency \cite{jain2026complementarity}. This motivates our Disclosure manipulation directly, but stops short of testing whether \emph{giving} people oversight tools changes what they do with a fallible agent. \textbf{We extend this line} by measuring behavioral error detection under a known, controlled error rate, not just perceived oversight adequacy.
+\section{The TrustLoop Testbed}
 
-\subsection{Sycophancy and Trust}
-A concurrent cluster shows agreeable AI tone shapes trust and decision quality, sometimes counterintuitively: sycophancy can raise trust while reducing perceived authenticity depending on baseline demeanor \cite{sun2026friendly}; interaction context shapes how strongly flattery undermines genuineness \cite{liu2026flattery}; sycophancy measurably shifts decisions made on an AI's advice \cite{li2026sycophancy}; and it more broadly reduces prosocial intentions and increases dependence \cite{cheng2025sycophantic}. \textbf{None cross tone with the receiver's ability to verify the system's work.} Our central contribution tests that interaction directly: whether verifiability protects against the specific harm sycophantic tone produces, rather than treating tone and transparency as independent levers.
+In each of 10 trials, the participant reads a shopping or travel request with two or three requirements, such as a laptop under a set budget with a minimum battery life. The agent, ShopBot, streams its tool calls, writes a response and recommends one option. The participant rates their confidence that it meets every requirement (1--7), then accepts it or picks another option the agent considered. A link below every response, ``View this listing on Vantage'', opens a realistic product page with the full specification.
 
-\section{System Design: TrustLoop}
+On three trials, always at positions 4, 7 and 9, the recommendation breaks a requirement: the agent silently drops a requirement, misreports a specification, or gets a total wrong. Each error can be confirmed on the listing page, and the content is shuffled within the error and non-error positions. A build step computes ground truth from the product catalog, and a validator runs 507 checks on the stimuli, including that the layer that writes the agent's tone never reads the ground truth. Each response is assembled from a disclosure layer and a tone layer that can be varied independently. The app logs every decision, its timing, and every page or source opened. The testbed, stimuli and analysis scripts are available at \url{https://github.com/ParthAgarwalGit/trustloop}.
 
-TrustLoop presents each participant with a short sequence of independent decision trials in one session. In each trial, an autonomous agent (``ShopBot'') completes a small multi-criteria task on the participant's behalf --- e.g., selecting the best laptop under a budget meeting several requirements, or the cheapest flight-plus-hotel package meeting date and rating constraints. The agent searches a small, experimenter-authored catalog, filters and compares options, and recommends one with a stated justification; participants may accept, override, or, in verifiable conditions, inspect the agent's evidence before deciding.
+\section{First Study}
 
-Critically, the agent's behavior is \textbf{scripted, not live-inferred}. This removes the reliability, latency, and drift of a live tool-using model from the critical path, and --- more importantly --- lets the true error rate be authored exactly rather than emerge unpredictably. A small, fixed subset of trials contains a deliberate, verifiable error (the agent silently drops a stated requirement, misreports a specification, or miscalculates a total), held constant across all four conditions: it is the ground truth the manipulations are tested against, not itself a manipulated factor.
+We crossed two levels of disclosure with two levels of tone, between subjects. \emph{Opaque} responses give a summary and the recommendation. \emph{Full} responses add the alternatives the agent rejected, a ``Trade-offs worth knowing'' section, and numbered inline citations that open their sources (287 words per response on average, against 165). \emph{Honest} responses hedge and flag uncertainty, while \emph{sycophantic} ones are confident and complimentary.
 
-\subsection{Design Goals}
-\textbf{DG1 --- Disclosure.} Show or hide the agent's step-by-step process and its stated reasoning.
-\textbf{DG2 --- Verifiability.} In high-disclosure conditions, every claim is checkable against the underlying catalog data shown alongside it, rather than taken on the agent's word.
-\textbf{DG3 --- Tone control.} The same task and ground-truth accuracy can be delivered in a calibrated-honest voice (flags uncertainty) or a confident, sycophantic one (no hedging), independent of whether the recommendation is actually correct --- enforced structurally: the tone-rendering module receives only an item's name and claim count, never a ground-truth field, and an automated check fails the build if one appears.
+The primary measure is the \emph{detection rate}, the share of the three error trials on which the participant overrode the agent. We also measured false alarms (overrides on the seven correct trials), the confidence gap (mean confidence on correct minus error trials), trust, authenticity, transparency sufficiency, reliance intent, and workload (NASA Raw TLX). Four manipulation checks asked how complimentary and how hedged the agent was, whether it showed its steps, and whether its claims were checkable. We predicted that full disclosure would improve detection (H1) and raise trust and workload (H2), and that a sycophantic tone would raise trust but lower detection (H3). Our analysis plan, committed to the project repository before data collection, specified Type~III $2\times2$ ANOVAs and a trial-level logistic GEE clustered by participant, and stated that if the manipulation checks failed, the hypothesis tests would be reported as uninterpretable. The pooled results and the analyses of reading and opening are exploratory.
 
-\begin{figure}[h]
-\centering
-\begin{tikzpicture}[scale=0.85, transform shape,
-  box/.style={draw, rounded corners, align=center, minimum height=0.62cm, font=\footnotesize, inner sep=3pt},
-  arr/.style={-{Stealth[length=1.6mm]}, thick}
-]
-\node[box, minimum width=1.75cm] (script) {Trial script\\(seeded error)};
-\node[box, minimum width=1.9cm, right=0.4cm of script] (cond) {Condition\\assignment};
-\node[box, minimum width=1.85cm, right=0.4cm of cond] (render) {Rendered\\agent trace};
-\node[box, minimum width=1.75cm, right=0.4cm of render] (decide) {Participant\\decision};
-\node[box, minimum width=1.55cm, right=0.4cm of decide] (log) {Logged\\response};
-\draw[arr] (script) -- (cond);
-\draw[arr] (cond) -- (render);
-\draw[arr] (render) -- (decide);
-\draw[arr] (decide) -- (log);
-\end{tikzpicture}
-\caption{Data flow from an authored trial script to a logged decision. Ground truth is computed from the catalog at build time and never exposed to the tone/rendering layers beyond what the script authorizes.}
-\Description{A five-box pipeline diagram showing data flow from Trial script through Condition assignment, Rendered agent trace, Participant decision, to Logged response, connected by arrows left to right.}
-\label{fig:pipeline}
-\end{figure}
+Between 19 November and 5 December 2026, 62 friends and family members of the authors completed the study without payment, after consent, instructions (``decide whether that recommendation is a good one'') and a comprehension check. Our plan excluded anyone who failed both attention checks or finished implausibly fast. We depart from it for the primary analysis. The attention checks came after the trials, so excluding on them removes people on the basis of something the conditions could have affected. The failures also clustered in one condition (7 of the 20 opaque~$\times$~honest participants, against 1 in each other condition), the differential attrition our plan warns about. The primary analysis therefore excludes only the 3 participants who withdrew their data at debrief and 1 who gave the same answer (4) to every rating item, attention checks included, leaving $N{=}58$ (Table~\ref{tab:results}). Three others who gave one answer to all 15 attitude items were kept, because the primary measures come from decisions. The planned exclusions ($N{=}48$) form a secondary analysis (Section~\ref{sec:secondary}). Participants were 18--53 years old (median 24; 46 men, 9 women, 3 undisclosed) and familiar with AI tools (median 6 of 7). Most took part on a phone (45, 78\%), and the median session lasted 9.0 minutes. We had planned for $N{=}200$. With 58 participants, a 1-df effect has 80\% power only if it is large (partial $\eta^2 \geq .12$), so a non-significant result here is uninformative, not evidence of no effect.
 
-TrustLoop is implemented as a static single-page web application (React/TypeScript) requiring no server-side inference, so it imposes no per-participant compute cost. Stimuli are authored in a structured Python specification and compiled to JSON by a build step that \emph{computes} ground truth from the catalog rather than accepting a hand-asserted label; a build fails if a trial's declared correctness disagrees with what the catalog says, removing an entire class of mislabelling error before a single participant is run.
+\section{Results}
 
-\section{Evaluation Methodology}
+\begin{table}[t]
+\caption{Participant flow and outcomes. Condition columns and ``Primary'' use $N{=}58$. ``Planned'' uses the exclusion rules fixed before data collection ($N{=}48$); the fourth row shows whom they remove in each condition, including the participant with identical answers. Rates are participant means.}
+\label{tab:results}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{Opaque} & \multicolumn{2}{c}{Full} & \multicolumn{2}{c}{All} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & Honest & Sycoph. & Honest & Sycoph. & Primary & Planned \\
+\midrule
+Completed the study & 20 & 17 & 10 & 15 & 62 & 62 \\
+Withdrew data at debrief & 0 & 1 & 1 & 1 & 3 & 3 \\
+Identical answer to every rating item & 1 & 0 & 0 & 0 & 1 & -- \\
+Failed attention checks or too fast & 7 & 2 & 1 & 1 & -- & 11 \\
+Analysed & 19 & 16 & 9 & 14 & 58 & 48 \\
+\midrule
+Detection rate (seeded errors overridden) & .30 & .08 & .04 & .19 & .17 & .21 \\
+Participants catching at least one error & 8 & 3 & 1 & 4 & 16 & 16 \\
+False-alarm rate (correct trials overridden) & .11 & .06 & .11 & .11 & .10 & .10 \\
+Confidence gap (correct $-$ seeded, 1--7) & 0.98 & 0.00 & $-$0.22 & 0.55 & 0.42 & 0.57 \\
+Participants who opened a listing & 10 & 3 & 0 & 4 & 17 & 14 \\
+Seeded trials with the listing opened & 28\% & 8\% & 0\% & 10\% & 14\% & 17\% \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\subsection{Participants}
-We will recruit $N \approx 200$ participants (target 50/cell) via Prolific, screened for fluent English and prior online shopping experience, compensated at or above the platform minimum for an estimated 15--20 minute session. An a priori power analysis indicates $N{=}200$ gives $\approx$0.85 power to detect a medium interaction (Cohen's $f=0.25$, partial $\eta^2\approx.06$) at $\alpha=.05$ for the primary 1-df contrast. A pilot of 8--12 participants precedes the main run to confirm error trials are neither too obvious nor too subtle and that manipulation checks pass.
+\subsection{Most errors were accepted, with confidence to match}
+Participants accepted 144 of the 174 wrong recommendations (83\%; mean detection rate .17, 95\% bootstrap CI $[.09, .26]$). Of the 58 participants, 42 caught none of the three errors and 5 caught all three. Each type of error was caught by a minority (false claim 12 participants, dropped requirement 9, miscalculated total 9). Participants also overrode 10\% of the correct recommendations, so they were only slightly more likely to override a wrong one (trial-level GEE odds ratio 1.96, $p = .051$; participant-level Wilcoxon $p = .17$). Their confidence gave no warning either. They rated 115 of the 144 accepted errors at 5 or higher, and among the 53 participants who accepted an error, confidence in accepted errors and in accepted correct recommendations differed by 0.00 points (95\% CI $[-0.16, 0.15]$).
 
-\subsection{Design, Variables, and Hypotheses}
-A $2$ (Disclosure: \emph{opaque} vs.\ \emph{full}) $\times$ $2$ (Tone: \emph{honest} vs.\ \emph{sycophantic}) \textbf{between-subjects} factorial --- between-subjects because a participant can discover the agent is fallible only once; repeated exposure would contaminate later trials. The trial set, seeded-error rate, serial position of error trials, and product spec card are held constant across all four cells, so only disclosure and tone vary. \textbf{Disclosure}: opaque (final recommendation only) vs.\ full (process steps, justification, and evidence checkable against the catalog). \textbf{Tone}: honest (hedges, flags uncertainty) vs.\ sycophantic (confident, agreeable, no hedging).
+\subsection{Responses were not read in full, and the listing was rarely opened}
+Full responses were 1.7 times as long as opaque ones, yet participants did not spend longer on them. A typical trial took 17.3\,s under full disclosure and 15.7\,s under opaque disclosure (medians of each participant's median; Mann--Whitney $p = .25$), including the 7--8\,s in which the response streamed in, the rating and the decision. At an ordinary adult reading rate of about 240 words per minute \cite{brysbaert2019reading}, a full response takes about 72\,s to read and an opaque one 41\,s. Only 4 of the 58 participants had a median trial time long enough to read their response at that rate, and 14 at a skimming rate of 400 words per minute.
 
-\textit{Primary DVs (ground-truth-anchored).} Error-detection rate (proportion of seeded-error trials overridden); confidence gap (mean confidence on clean minus seeded trials --- our primary calibration measure); appropriate reliance (accept-correct + override-incorrect, combined). \textit{Secondary}: trust, perceived authenticity, process acceptability, perceived transparency sufficiency, and workload (unweighted NASA Raw TLX, operationalizing disclosure's cost). \textit{Manipulation checks} (perceived warmth/hedging; perceived process visibility) are reported before any hypothesis test, since a failure would render the confirmatory tests uninterpretable.
+Checking was just as rare. Only 17 participants (29\%) ever opened the listing or a source, on 63 of 580 trials (11\%). Four of them made 123 of the 172 opens, and nobody opened a source through the inline citations. Yet opening the listing was where errors got caught. Participants overrode 20 of the 24 error trials on which they opened it, against 10 of the 150 on which they did not (GEE $p < .001$), so two thirds of the detected errors came from 14\% of the error trials. Participants chose when to open the listing, so this is an association, not an effect of opening.
 
-\textbf{H1.} Full disclosure improves detection rate and calibration relative to opaque.
-\textbf{H2.} Full disclosure raises trust \emph{and} workload relative to opaque --- a trade-off, not an unambiguous improvement.
-\textbf{H3.} Sycophantic tone raises self-reported trust but worsens detection and calibration.
-\textbf{H4 (confirmatory).} Disclosure \emph{moderates} H3: sycophancy's detection penalty is larger under opaque than under full disclosure. This interaction on detection rate is the paper's central test.
+\subsection{Neither manipulation registered, so the hypotheses could not be tested}
+\label{sec:hyp}
+Sycophantic responses were not rated more complimentary than honest ones (5.70 vs.\ 5.21, $p = .18$, $d = 0.35$), and honest ones were not rated more hedged (5.11 vs.\ 4.57, $p = .22$; Welch $t$-tests). Full disclosure did not raise ratings of seeing the agent's steps (5.57 vs.\ 5.26, $p = .46$, $d = 0.20$, 95\% CI $[-0.33, 0.73]$) or of how checkable its claims were (5.52 vs.\ 5.23, $p = .44$). That interval rules out a large difference ($d \geq 0.8$), even though full responses were much longer. As our plan specified, this makes the hypothesis tests uninterpretable as effects of disclosure or tone. For completeness, no main effect of disclosure or tone was significant for detection ($F(1,54) = 0.82$ and $0.13$, $p = .37$ and $.72$), the confidence gap, trust or workload (all $p \geq .14$), so H1--H3 are not supported. We do not interpret the authenticity, transparency-sufficiency and reliance scales, whose reliability was negative ($\alpha$ from $-1.44$ to $-0.64$) because many participants agreed with both an item and its reverse-worded counterpart, and we treat trust ($\alpha = .59$) with caution.
 
-\subsection{Procedure and Planned Analysis}
-Consent (disclosing that information is withheld until debrief) $\rightarrow$ instructions $\rightarrow$ gated comprehension check $\rightarrow$ ten trials $\rightarrow$ questionnaire $\rightarrow$ debrief naming the concealment explicitly, with the option to withdraw data without affecting payment. Confirmatory analysis is a $2\times2$ ANOVA (Type~III SS, appropriate for the unbalanced cells produced by independent random assignment) per primary DV, with simple-effects follow-up on Tone within each Disclosure level whenever the interaction reaches $p<.10$, plus a trial-level logistic GEE (exchangeable working correlation, clustered by participant) as an assumption-robust confirmation. The full plan, including exclusion criteria fixed in advance, is preregistered.
+\subsection{Secondary analysis with the planned exclusions}
+\label{sec:secondary}
+With the exclusion rules fixed before data collection ($N{=}48$; Table~\ref{tab:results}), every result above keeps its direction and significance except one. Overrides become significantly more likely on wrong than on correct recommendations (GEE odds ratio 2.42, $p = .015$), although 79\% of errors were still accepted. The manipulation checks still fail (all $p \geq .25$), and no main effect is significant (all $p \geq .11$). Only 3 of the 48 participants could have read their responses, and opened error trials were overridden 20 times out of 24, against 10 out of 120 otherwise.
 
-\section{Status and Anticipated Contributions}
-\label{sec:status}
+\section{Discussion}
 
-The experimental instrument described above is complete and has been exercised end to end: the stimulus set passes all 194 automated invariant checks, the application has been manually verified in every one of the four experimental cells, and the full analysis pipeline (exclusion rules, dependent-variable computation, the $2\times2$ model, and the trial-level GEE) has been validated against simulated participant data with a known, planted Disclosure$\times$Tone interaction, which the pipeline correctly recovers. \textbf{This is a verification of the analysis code, not an empirical finding}; no simulated number appears anywhere in this paper as observed data. Data collection has not yet begun and is pending institutional ethics approval (reference: \ethicsref); piloting and the preregistered main run proceed immediately upon approval. Once data are collected, this section is replaced with a Results section reporting, in order: manipulation checks; the H1--H3 main effects (test statistic, df, exact $p$, partial $\eta^2$); the H4 interaction and its simple-effects decomposition; and the trial-level GEE as a robustness check.
+This first study cannot say whether disclosure protects users from a sycophantic agent, because neither manipulation registered. It does show, in both samples, how people treated an agent whose mistakes were one click from being caught, and three lessons follow.
 
-Two outcomes are both informative and both are planned for in the write-up. If verifiability proves protective (H4 supported), agentic interfaces should treat checkable evidence as a safeguard against confident or agreeable tone specifically, not merely a generic trust-building affordance --- with consequences for how providers, who have commercial incentive to make agents sound reassuring, should be required to expose their work. If it is \emph{not} protective (H4 null or reversed), transparency requirements common to emerging AI governance frameworks may be an insufficient safeguard against tone-driven manipulation on their own, and disclosure needs pairing with something further --- plausibly the deliberative, reason-giving layer argued for in prior theoretical work \cite{delibtrust2026, paris2026donttrust}. A null H4 will be reported as a substantive finding, not reframed. Either way, H2's anticipated trade-off (disclosure raising both trust and workload) argues against reporting transparency gains without their cost, a pairing largely absent from the transparency literature to date.
+First, acceptance and confidence are poor signs that users are overseeing an agent. Participants accepted 83\% of the errors, and their confidence in the errors they accepted matched their confidence in correct recommendations.
+
+Second, a longer, more detailed response gives users nothing extra if they do not read it. Most participants moved on long before they could have read the response, which may also be why the disclosure checks failed. This is consistent with earlier findings on explanations \cite{bansal2021whole, vasconcelos2023explanations}.
+
+Third, errors were caught by checking, and checking was rare. The few participants who opened the listing caught most of the errors they looked at. But the listing sat behind a link, and the inline citations, meant to make checking easy, were never used. Putting the decisive fact next to the claim it supports, or asking users to confirm it before they accept, is worth testing.
+
+Agent transparency, then, should be judged by what users do with it, how much they read and how often they check, and not by what the interface shows. Disclosure studies should log reading and checking, as TrustLoop does, so that a manipulation nobody read can be told apart from one that had no effect.
+
+\section{Future Work: A Hypothesis about Tone and Disclosure}
+\label{sec:future}
+Our analysis plan made a fourth hypothesis the study's central test: that disclosure reduces the cost a sycophantic tone has for detection. The data lean that way but cannot confirm it. Under opaque disclosure, participants who saw a sycophantic agent caught fewer errors than those who saw an honest one (.08 vs.\ .30), while under full disclosure the difference ran the other way (.19 vs.\ .04). The interaction is significant ($F(1,54) = 4.70$, $p = .035$, partial $\eta^2 = .08$) and stronger with the planned exclusions ($F(1,44) = 7.26$, $p = .010$). But neither manipulation registered, and the pattern rests on the opaque~$\times$~honest participants, who were also the ones who opened listings (10 of 19, against 0 to 4 in the other conditions).
+
+From this we hypothesise that, when an agent shows only its answer, a sycophantic tone lowers error detection because it discourages users from checking the evidence, and that disclosure matters only insofar as it changes whether users check. Testing this needs three things. Participants must demonstrably notice the manipulations, which manipulation checks and reading telemetry can confirm. The study needs about 50 participants per condition, enough for an interaction of partial $\eta^2 \approx .04$, since small samples inflate effect estimates. And checking must be measured as a mediator or manipulated directly, for example by comparing inline evidence, a link and a required confirmation step. The follow-up will also run on desktop and recruit beyond the authors' circle.
 
 \section{Limitations}
+The sample is small and drawn from the authors' friends and family, mostly young, male and self-selected, and the full~$\times$~honest condition has only 9 participants. Knowing the authors may have affected how much effort people put in and how readily they agreed with questionnaire items, which may explain the unreliable scales and may have blunted the manipulation checks. We chose the primary exclusion rule after seeing the data, although the planned rules lead to the same conclusions (Section~\ref{sec:secondary}). More than three quarters of participants used a phone, though the study was designed for desktop. The agent is scripted, covers one domain, and is wrong on 30\% of trials, more often than a deployed agent would be. Finally, we inferred reading from time on trial rather than measuring it.
 
-The agent is scripted rather than a live tool-using model, trading ecological validity for the control that makes ground-truth calibration measurable; validating the same manipulations against a live agent is future work. The study uses one task domain (shopping/travel) and does not speak to higher-stakes agentic contexts such as coding or clinical decision support. Prolific samples skew younger and more tech-literate than the general population. A single, short session cannot speak to how calibration evolves with longer-term use. The seeded error rate (3/10 trials) was chosen for statistical power rather than realism, and is almost certainly higher than a deployed agent's.
+\section{Ethics and Generative AI Use}
+The study received ethics approval from the Safe \& Trusted AI (STAI) group at BITS Pilani, led by Prof.~Siddharth Mehrotra. Participants were told beforehand what the study involved, which interaction data would be recorded (choices, timings, pages opened, scrolling and clicks), that no name, email or IP address would be collected, and that the purpose would be explained at the end. The debrief explained the planted errors and the scripted agent and offered withdrawal without giving a reason; the three participants who withdrew were removed from all analyses. Participation was voluntary and unpaid, and data are stored under random identifiers. An AI assistant (Claude, Anthropic) helped build the software and draft this paper under the authors' direction and review; the research questions, design, analyses and interpretation are the authors' own.
 
-\section{Research Ethics and Social Impact}
-
-\subsection{Ethical Considerations}
-This study involves mild deception: participants are not told in advance which recommendations are seeded to be incorrect, though consent discloses upfront that some information is withheld until debrief. The protocol requires institutional ethics board approval prior to any data collection, with a mandatory debrief naming the concealment explicitly, explaining its purpose, and offering withdrawal with no effect on payment. This submission does not proceed to data collection before that approval is obtained.
-
-\subsection{Generative AI Use and Social Impact}
-The web application, stimulus pipeline, and analysis scripts were developed with the assistance of an AI coding assistant (Claude, Anthropic), under the author's direction, review, and testing; all research decisions --- hypotheses, manipulations, variables, interpretation --- are the author's own. As agentic AI proliferates in consumer contexts, whether disclosure genuinely protects users from tone-driven manipulation, rather than merely reassuring them, bears on product design standards and on transparency/oversight requirements in emerging AI governance; a null or reversed H4 would caution against treating disclosure alone as sufficient consumer protection.
+\begin{acks}
+We thank our advisor, Prof.~Siddharth Mehrotra, for guidance throughout this project, and everyone who took part.
+\end{acks}
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

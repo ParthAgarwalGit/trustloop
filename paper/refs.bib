@@ -122,7 +122,7 @@
   publisher = {ACM}
 }
 
-@inproceedings{leesee2004trust,
+@article{leesee2004trust,
   author    = {Lee, John D. and See, Katrina A.},
   title     = {Trust in Automation: Designing for Appropriate Reliance},
   journal   = {Human Factors: The Journal of the Human Factors and Ergonomics Society},
@@ -153,7 +153,7 @@
 }
 
 @inproceedings{mehrotra2021modelling,
-  author    = {Mehrotra, Sarah},
+  author    = {Mehrotra, Siddharth},
   title     = {Modelling Trust in Human-{AI} Interaction},
   booktitle = {Proceedings of the 20th International Conference on Autonomous Agents and MultiAgent Systems},
   series    = {AAMAS '21},
@@ -161,21 +161,54 @@
   year      = {2021}
 }
 
+@inproceedings{bansal2021whole,
+  author    = {Bansal, Gagan and Wu, Tongshuang and Zhou, Joyce and Fok, Raymond and Nushi, Besmira and Kamar, Ece and Ribeiro, Marco Tulio and Weld, Daniel S.},
+  title     = {Does the Whole Exceed its Parts? The Effect of {AI} Explanations on Complementary Team Performance},
+  booktitle = {Proceedings of the 2021 CHI Conference on Human Factors in Computing Systems},
+  series    = {CHI '21},
+  year      = {2021},
+  publisher = {ACM},
+  doi       = {10.1145/3411764.3445717}
+}
+
+@article{vasconcelos2023explanations,
+  author    = {Vasconcelos, Helena and J{\"o}rke, Matthew and Grunde-McLaughlin, Madeleine and Gerstenberg, Tobias and Bernstein, Michael S. and Krishna, Ranjay},
+  title     = {Explanations Can Reduce Overreliance on {AI} Systems During Decision-Making},
+  journal   = {Proceedings of the ACM on Human-Computer Interaction},
+  volume    = {7},
+  number    = {CSCW1},
+  articleno = {129},
+  numpages  = {38},
+  year      = {2023},
+  doi       = {10.1145/3579605}
+}
+
+@article{brysbaert2019reading,
+  author    = {Brysbaert, Marc},
+  title     = {How Many Words Do We Read per Minute? {A} Review and Meta-Analysis of Reading Rate},
+  journal   = {Journal of Memory and Language},
+  volume    = {109},
+  pages     = {104047},
+  year      = {2019},
+  doi       = {10.1016/j.jml.2019.104047}
+}
+
 % ---------------------------------------------------------------------------
-% AUTHOR ACTION REQUIRED: this is your own group's AIES-26 submission
-% ("Five Obstacles to AI Trustworthiness Alignment and How to Deal With Them:
-% Introducing the DELIB-TRUST Framework"). Its PDF lists "Anonymous submission"
-% because it is currently under AIES double-anonymous review. Fill in the real
-% author list below once you decide how to self-cite it -- CHI SRC is
-% non-anonymous, so citing it normally here does not violate AIES's review
-% process (that anonymity protects what AIES reviewers see of THAT
-% manuscript, not what appears in a different, later document), but you
-% should confirm the exact author order and whether it will still be under
-% review or already decided by the time this paper is submitted.
+% DELIB-TRUST (AIES 2026). Metadata from the AAAI OJS page:
+% https://ojs.aaai.org/index.php/AIES/article/view/43248
+% The authors asked for this to be reference [1]. ACM-Reference-Format sorts
+% the list alphabetically by author, so {\noopsort{0}} (which prints nothing)
+% puts a "0" in front of its sort key. Remove it to restore alphabetical order.
 % ---------------------------------------------------------------------------
-@misc{delibtrust2026,
-  author = {{AUTHOR-TODO -- replace with your real author list in order}},
-  title  = {Five Obstacles to {AI} Trustworthiness Alignment and How to Deal With Them: Introducing the {DELIB-TRUST} Framework},
-  note   = {Under review, AIES 2026},
-  year   = {2026}
+@preamble{ "\providecommand{\noopsort}[1]{}" }
+
+@article{delibtrust2026,
+  author  = {{\noopsort{0}}Koenig, Pascal and Mehrotra, Siddharth},
+  title   = {Five Obstacles to {AI} Trustworthiness Alignment and How to Deal with Them: Introducing the {DELIB-TRUST} Framework},
+  journal = {Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society},
+  volume  = {9},
+  number  = {3},
+  pages   = {1563--1576},
+  year    = {2026},
+  doi     = {10.1609/aies.v9i3.43248}
 }
