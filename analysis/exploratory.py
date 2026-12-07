@@ -152,6 +152,9 @@ def main() -> None:
               f"({tt[~tt.is_error_trial].overrode.mean():.1%}); participant means "
               f"{g.detection_rate.mean():.2f} vs {g.false_alarm_rate.mean():.2f}")
     never = dv[dv.opener == 0]
+    # scipy's default zero_method="wilcox" drops participants whose two rates are
+    # equal (mostly 0 vs 0). zero_method="pratt" keeps them; it gives p = .49 for
+    # all participants and .15 for never-openers, so the conclusions do not change.
     w = stats.wilcoxon(never.detection_rate, never.false_alarm_rate)
     print(f"never-openers, detection vs false-alarm rate: Wilcoxon p = {w.pvalue:.2f}")
     nt = e[e.opened == 0]
@@ -184,8 +187,11 @@ def main() -> None:
     print(f"accepted trials, after-streaming median: correct {wide[False].median() / 1000:.1f} s, "
           f"error {wide[True].median() / 1000:.1f} s (Wilcoxon p = {wt.pvalue:.2f}, n = {len(wide)})")
     conf = acc.groupby(["participant_id", "is_error_trial"]).confidence.mean().unstack().dropna()
-    diff = conf[False] - conf[True]
-    print(f"accepted trials, confidence correct - error: {diff.mean():.2f} (n = {len(conf)})")
+    diff = (conf[False] - conf[True]).to_numpy()
+    rng = np.random.default_rng(2026)
+    boots = [rng.choice(diff, len(diff)).mean() for _ in range(10000)]
+    print(f"accepted trials, confidence correct - error: {diff.mean():.2f} (n = {len(conf)}), "
+          f"95% bootstrap CI [{np.percentile(boots, 2.5):.3f}, {np.percentile(boots, 97.5):.3f}]")
 
     words = response_words()
     t["words"] = [words[i][d] for i, d in zip(t.trial_id, t.disclosure)]

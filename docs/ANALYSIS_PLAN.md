@@ -66,6 +66,15 @@ override.
   partial η² ≈ .06) at α = .05 for a 1-df contrast. Interactions in factorial designs
   require roughly 4× the N of a comparable main effect, so N is powered on H4, not on
   the main effects.
+
+> **Correction, recorded 2026-12-07.** The 0.85 figure above is wrong. The script that
+> produced it used `FTestAnovaPower` with `k_groups=4`, which is a one-way ANOVA with
+> 3 numerator df, not the 1-df contrast the text describes. Done correctly (noncentral
+> F, df₁ = 1, df₂ = N − 4, λ = f²N), N = 200 gives 0.94 power for f = 0.25, and
+> N = 128 would have given 0.80. The error made the planned N larger than it needed
+> to be, so it did not weaken the plan. `analysis/power_analysis.py` now computes
+> the 1-df figures. The study collected 58 usable participants, not 200. With N = 58,
+> 80% power requires partial η² ≥ .12.
 - **Inclusion.** 18+, fluent English, prior online shopping experience.
 - **Compensation.** [rate] for an estimated 15–20 minutes, at or above the Prolific
   minimum.
